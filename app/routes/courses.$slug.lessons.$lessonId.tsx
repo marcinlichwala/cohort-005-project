@@ -22,26 +22,32 @@ import { renderMarkdown } from "~/lib/markdown.server";
 import { data, isRouteErrorResponse } from "react-router";
 import { z } from "zod";
 import {
-  calculateWatchProgress,
-  computeResult,
   flattenCourseLessons,
-  getBestAttempt,
-  getCommentById,
   getCourseWithDetails,
-  getLastWatchPosition,
   getLessonById,
+  getModuleById,
+  getUserById,
+} from "~/modules/lesson-page/course.server";
+import {
+  calculateWatchProgress,
+  getLastWatchPosition,
   getLessonProgress,
   getLessonProgressForCourse,
-  getLessonThread,
-  getModuleById,
+  markLessonComplete,
+  markLessonInProgress,
+} from "~/modules/lesson-page/progress.server";
+import {
+  computeResult,
+  getBestAttempt,
   getQuizById,
   getQuizByLessonId,
   getQuizWithQuestions,
-  getUserById,
-  markLessonComplete,
-  markLessonInProgress,
+} from "~/modules/lesson-page/quiz.server";
+import {
+  getCommentById,
+  getLessonThread,
   renderThread,
-} from "~/modules/lesson-page/index.server";
+} from "~/modules/lesson-page/thread.server";
 import { FullLesson } from "~/components/lesson/full-lesson";
 import { LockedLesson } from "~/components/lesson/locked-lesson";
 import { parseFormData } from "~/lib/validation";
